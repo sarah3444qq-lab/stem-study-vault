@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STEM Study Vault — Curated AP & CS Resources</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent-green: #059669;
+      --accent-green-bg: #ecfdf5;
+      --accent-amber: #d97706;
+      --accent-amber-bg: #fffbeb;
+      --accent-purple: #7c3aed;
+      --accent-purple-bg: #f5f3ff;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --radius: 12px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #1f2937;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --accent-green: #34d399;
+      --accent-green-bg: rgba(16, 185, 129, 0.14);
+      --accent-amber: #fbbf24;
+      --accent-amber-bg: rgba(245, 158, 11, 0.14);
+      --accent-purple: #a78bfa;
+      --accent-purple-bg: rgba(139, 92, 246, 0.14);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Header & Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      justify-content: flex-end;
+      min-width: 260px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 380px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 34px 9px 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      pointer-events: none;
+    }
+
+    .clear-search {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1rem;
+      display: none;
+      padding: 2px 5px;
+    }
+
+    .icon-btn {
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .hero-text h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .hero-text p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 720px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .pill-note {
+      font-size: 0.8rem;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .drive-main-btn {
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.15s;
+      white-space: nowrap;
+    }
+
+    .drive-main-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Subject Filter Tabs */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .subject-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .type-filters {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Sections */
+    .section-block {
+      margin-bottom: 34px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .count-badge {
+      font-size: 0.78rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .folder-link {
+      font-size: 0.84rem;
+      color: var(--primary);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .folder-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Resource Grid Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .subject-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .type-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .type-web {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .type-pdf {
+      background: var(--accent-amber-bg);
+      color: var(--accent-amber);
+    }
+
+    .type-guide {
+      background: var(--accent-purple-bg);
+      color: var(--accent-purple);
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Collapsible Unit Worksheets Accordion */
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .accordion-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .accordion-header {
+      width: 100%;
+      padding: 15px 18px;
+      background: none;
+      border: none;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .accordion-header:hover {
+      background: var(--surface-alt);
+    }
+
+    .acc-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .acc-chevron {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      transition: transform 0.2s ease;
+    }
+
+    .accordion-item.open .acc-chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-body {
+      display: none;
+      border-top: 1px solid var(--border);
+      padding: 8px 18px 14px;
+    }
+
+    .accordion-item.open .accordion-body {
+      display: block;
+    }
+
+    .worksheet-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      flex-wrap: wrap;
+    }
+
+    .worksheet-row:last-child {
+      border-bottom: none;
+    }
+
+    .ws-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .ws-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .ws-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .ws-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .key-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--accent-green-bg);
+      color: var(--accent-green);
+    }
+
+    .open-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+
+    .open-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 44px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    footer {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .nav-controls {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .search-box {
+        max-width: none;
+      }
+      .hero {
+        padding: 18px;
+      }
+      .hero-text h1 {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <div class="brand-icon">SV</div>
+        <span data-i18n="brandTitle">STEM Study Vault</span>
+      </div>
+
+      <div class="nav-controls">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Search websites, PDFs, units..." />
+          <button class="clear-search" id="clearSearch" title="Clear">✕</button>
+        </div>
+        <button class="icon-btn" id="langToggle" title="Switch Language">🌐 中文</button>
+        <button class="icon-btn" id="themeToggle" title="Toggle Theme">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Intro -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1 data-i18n="heroTitle">Curated AP & Computer Science Study Hub</h1>
+        <p data-i18n="heroDesc">
+          Free study websites, official exam frameworks, open-source textbooks, and organized unit worksheets for AP Chemistry, AP Calculus, AP Biology, and Computer Science.
+        </p>
+        <div class="hero-badges">
+          <span class="pill-note" data-i18n="textbookNote">📚 Looking for additional reference textbooks? DM on Reddit for the separate reference folder.</span>
+        </div>
+      </div>
+      <a class="drive-main-btn" href="https://drive.google.com/drive/folders/1NGKdYc2E-gThID8kcI-cnTFx1GU10MH_" target="_blank" rel="noopener noreferrer">
+        <span>📁</span>
+        <span data-i18n="openDriveBtn">Open Google Drive Vault</span>
+      </a>
+    </section>
+
+    <!-- Subject & Resource Type Filters -->
+    <div class="filter-bar">
+      <div class="subject-tabs" id="subjectTabs"></div>
+      <div class="type-filters" id="typeFilters">
+        <button class="chip-btn active" data-type="all" data-i18n="filterAll">All Types</button>
+        <button class="chip-btn" data-type="web" data-i18n="filterWeb">Websites</button>
+        <button class="chip-btn" data-type="pdf" data-i18n="filterPdf">PDFs & Guides</button>
+      </div>
+    </div>
+
+    <!-- Section 1: Curated Websites & Reference Guides -->
+    <section class="section-block" id="resourcesSection">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span data-i18n="secWebTitle">Curated Websites, Open Textbooks & Study Guides</span>
+          <span class="count-badge" id="resourceCount">0</span>
+        </h2>
+        <a class="folder-link" id="subjectFolderLink" href="https://drive.google.com/drive/folders/1NGKdYc2E-gThID8kcI-cnTFx1GU10MH_" target="_blank" rel="noopener noreferrer">
+          <span data-i18n="browseFolder">Browse Subject Folder in Drive ↗</span>
+        </a>
+      </div>
+      <div class="card-grid" id="cardGrid"></div>
+    </section>
+
+    <!-- Section 2: Collapsible Unit Worksheets & Practice Packets -->
+    <section class="section-block" id="worksheetsSection">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span data-i18n="secWsTitle">Unit Worksheets & Practice Packets</span>
+          <span class="count-badge" id="unitCount">0</span>
+        </h2>
+        <button class="chip-btn" id="expandAllBtn" data-i18n="expandAll">Expand All Units</button>
+      </div>
+      <div class="accordion-list" id="accordionList"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span data-i18n="footerDisclaimer">Compiled strictly for non-commercial educational & self-study purposes. All external links belong to their respective owners.</span>
+    <span data-i18n="footerUpdated">Last Updated: December 2026</span>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. BILINGUAL UI DICTIONARY (EN / ZH)
+    // =========================================================================
+    const I18N = {
+      en: {
+        brandTitle: "STEM Study Vault",
+        searchPlaceholder: "Search websites, PDFs, units, topics...",
+        langBtn: "🌐 中文",
+        heroTitle: "Curated AP & Computer Science Study Hub",
+        heroDesc: "Free study websites, official exam frameworks, open-source textbooks, and organized unit worksheets for AP Chemistry, AP Calculus, AP Biology, and Computer Science.",
+        textbookNote: "📚 Looking for additional reference textbooks? DM on Reddit for the separate reference folder.",
+        openDriveBtn: "Open Google Drive Vault",
+        filterAll: "All Types",
+        filterWeb: "Websites",
+        filterPdf: "PDFs & Guides",
+        secWebTitle: "Curated Websites, Open Textbooks & Study Guides",
+        browseFolder: "Browse Subject Folder in Drive ↗",
+        secWsTitle: "Unit Worksheets & Practice Packets",
+        expandAll: "Expand All Units",
+        collapseAll: "Collapse All Units",
+        visitLink: "Open Resource ↗",
+        withKey: "With Answer Key",
+        practiceOnly: "Practice PDF",
+        openPdf: "Open Folder / PDF ↗",
+        noResults: "No matching resources found. Try clearing your search or switching subject filters.",
+        footerDisclaimer: "Compiled strictly for non-commercial educational & self-study purposes. All external links belong to their respective owners.",
+        footerUpdated: "Last Updated: December 2026",
+        typeLabels: { web: "Website", pdf: "PDF / Textbook", guide: "Reference" }
+      },
+      zh: {
+        brandTitle: "STEM 学习资源库",
+        searchPlaceholder: "搜索网站、PDF 教材、考纲单元、知识点...",
+        langBtn: "🌐 EN",
+        heroTitle: "AP 理科与计算机自学资源导航库",
+        heroDesc: "整合 AP 化学、AP 微积分、AP 生物与计算机科学的免费优质学习网站、开源教材 PDF、官方考纲及分单元练习资料。",
+        textbookNote: "📚 需要额外参考教材 PDF？欢迎在 Reddit 私信获取独立网盘链接。",
+        openDriveBtn: "打开 Google Drive 总库",
+        filterAll: "全部类型",
+        filterWeb: "学习网站",
+        filterPdf: "PDF 教材与讲义",
+        secWebTitle: "精选学习网站、开源教材与复习讲义",
+        browseFolder: "前往对应 Drive 文件夹 ↗",
+        secWsTitle: "分单元作业与练习题库（可折叠）",
+        expandAll: "展开全部单元",
+        collapseAll: "收起全部单元",
+        visitLink: "访问资源 ↗",
+        withKey: "含答案解析",
+        practiceOnly: "纯练习题",
+        openPdf: "打开文件夹 / PDF ↗",
+        noResults: "未找到匹配的资源，请尝试更换关键词或切换学科标签。",
+        footerDisclaimer: "仅用于非商业个人学习与交流分享，所有外部链接版权归原网站所有。",
+        footerUpdated: "最后更新：2026年12月",
+        typeLabels: { web: "学习网站", pdf: "PDF 教材/讲义", guide: "考纲/参考" }
+      }
+    };
+
+    // =========================================================================
+    // 2. SUBJECTS CONFIGURATION (Add new subjects here anytime!)
+    // =========================================================================
+    const SUBJECTS = [
+      { id: "all", en: "All Subjects", zh: "全部学科", folderUrl: "https://drive.google.com/drive/folders/1NGKdYc2E-gThID8kcI-cnTFx1GU10MH_" },
+      { id: "chem", en: "AP Chemistry", zh: "AP 化学", folderUrl: "https://drive.google.com/drive/folders/135KIaqnUIguDJwBN1h7hfNDFZW5OWp6h" },
+      { id: "calc", en: "AP Calculus", zh: "AP 微积分", folderUrl: "https://drive.google.com/drive/folders/18SwZdn4ZjihDW4z5TA2Wxh8b2nmGVgac" },
+      { id: "bio", en: "AP Biology", zh: "AP 生物", folderUrl: "https://drive.google.com/drive/folders/1a7Kb7M1cAnRfQK_FmcVI-K2AIHXwmQeN" },
+      { id: "cs", en: "Computer Science", zh: "计算机科学", folderUrl: "https://drive.google.com/drive/folders/1AeBFClpsJ2O9MSy7Bl6MWqI0GLclDl2h" },
+      { id: "tools", en: "AP Prep & Tools", zh: "通用刷题与工具", folderUrl: "https://drive.google.com/drive/folders/1NGKdYc2E-gThID8kcI-cnTFx1GU10MH_" }
+    ];
+
+    // =========================================================================
+    // 3. CURATED WEBSITES, OPEN TEXTBOOKS & GUIDES DATA
+    // =========================================================================
+    const RESOURCES = [
+      // --- AP CHEMISTRY ---
+      {
+        subject: "chem", type: "pdf",
+        title_en: "OpenStax Chemistry 2e — Full Textbook (Drive PDF)",
+        title_zh: "OpenStax 大学化学 2e 完整开源教材 (Drive PDF)",
+        desc_en: "Direct Google Drive PDF of the peer-reviewed OpenStax Chemistry 2e textbook covering all core AP Chemistry topics.",
+        desc_zh: "直接托管在 Google Drive 的开源化学教材完整版 PDF，系统覆盖 AP 化学全部核心概念。",
+        url: "https://drive.google.com/file/d/1SGSq4r731MdQK5UZtDLzWpa3XdTFW9jB/view?usp=drivesdk"
+      },
+      {
+        subject: "chem", type: "pdf",
+        title_en: "AP Chemistry Course & Exam Description (College Board)",
+        title_zh: "AP 化学官方考纲与样题 (College Board CED)",
+        desc_en: "Official curriculum framework, unit weightings, learning objectives, and sample exam questions.",
+        desc_zh: "College Board 官方课程大纲、各单元分值占比、考点目标与官方样题。",
+        url: "https://apcentral.collegeboard.org/media/pdf/ap-chemistry-course-and-exam-description.pdf"
+      },
+      {
+        subject: "chem", type: "web",
+        title_en: "ChemistryStudent — AP Chemistry Notes",
+        title_zh: "ChemistryStudent — AP 化学分单元笔记",
+        desc_en: "Concise unit-by-unit study notes, clear diagrams, and exam-focused summaries tailored to the AP syllabus.",
+        desc_zh: "紧扣 AP 考纲的分单元精简笔记、清晰图表与高频考点总结。",
+        url: "https://www.chemistrystudent.com/ap-chemistry/"
+      },
+      {
+        subject: "chem", type: "web",
+        title_en: "AP Study — AP Chemistry",
+        title_zh: "AP Study — AP 化学速查复习表",
+        desc_en: "Streamlined review sheets, key formulas, and topic-by-topic concept breakdowns for quick revision.",
+        desc_zh: "条理清晰的复习提纲、核心公式汇总与分主题概念拆解。",
+        url: "https://resources.apstudy.org/ap-chem/"
+      },
+      {
+        subject: "chem", type: "web",
+        title_en: "ScienceGeek — AP Chemistry PowerPoints",
+        title_zh: "ScienceGeek — AP 化学教学课件库",
+        desc_en: "Downloadable lecture slide decks covering major AP Chemistry units and problem-solving walkthroughs.",
+        desc_zh: "可下载的各单元教学 PPT 讲义与经典例题分步解析。",
+        url: "https://www.sciencegeek.net/APchemistry/Powerpoints.shtml"
+      },
+      {
+        subject: "chem", type: "pdf",
+        title_en: "AP Chemistry Comprehensive Study Guide (EBSCO)",
+        title_zh: "EBSCO AP 化学综合复习指南 (PDF)",
+        desc_en: "Printable PDF review guide summarizing essential chemical principles, equations, and test strategies.",
+        desc_zh: "适合打印的完整 PDF 复习手册，总结核心化学原理、方程与应试技巧。",
+        url: "https://support.ebsco.com/LEX/AP-Chemistry_Study-Guide.pdf"
+      },
+      {
+        subject: "chem", type: "pdf",
+        title_en: "Simple Studies — AP Chemistry Notes (Part 1)",
+        title_zh: "Simple Studies — AP 化学视觉笔记（上）",
+        desc_en: "Student-made visual study guide condensing key reactions, periodic trends, and concepts into easy-to-scan pages.",
+        desc_zh: "高分学生整理的可视化复习笔记，浓缩核心反应与周期律考点。",
+        url: "https://cdn.prod.website-files.com/605fe570e5454a357d1e1811/60a0294dc598f3b05fa0f178_SS-AP-Chem-1.pdf"
+      },
+      {
+        subject: "chem", type: "pdf",
+        title_en: "Simple Studies — AP Chemistry Notes (Part 2)",
+        title_zh: "Simple Studies — AP 化学视觉笔记（下）",
+        desc_en: "Second half of the student-curated AP Chemistry review packet covering equilibrium, acids/bases, and electrochemistry.",
+        desc_zh: "视觉笔记第二部分，涵盖化学平衡、酸碱滴定与电化学核心模块。",
+        url: "https://cdn.prod.website-files.com/605fe570e5454a357d1e1811/60a02995fc4ff9afbe85f3ce_SS-AP-Chem-2.pdf"
+      },
+      {
+        subject: "chem", type: "pdf",
+        title_en: "AP Chemistry Quick Review Sheet (PDF)",
+        title_zh: "AP 化学考前速览手册 (PDF)",
+        desc_en: "Last-minute cram sheet highlighting high-yield equations, solubility rules, and common exam pitfalls.",
+        desc_zh: "考前冲刺速查表，重点标注高频公式、溶解度规则与常见易错点。",
+        url: "https://smicchem.weebly.com/uploads/1/0/0/2/10026459/apquickreview.pdf"
+      },
+      {
+        subject: "chem", type: "web",
+        title_en: "Mike's Science — Free AP Chemistry Lessons & Mocks",
+        title_zh: "Mike's Science — 免费 AP 化学课程与模考",
+        desc_en: "Free structured AP Chemistry lessons, targeted practice questions, and full-length mock exams.",
+        desc_zh: "结构化免费课程讲解、针对性练习题与完整全真模拟试卷。",
+        url: "https://www.mikesscience.com/#/"
+      },
+      {
+        subject: "chem", type: "web",
+        title_en: "Mr. Ku's Classroom — AP Chemistry",
+        title_zh: "Mr. Ku's Classroom — AP 化学课堂资料",
+        desc_en: "Teacher-curated class notes, practice worksheets, and unit review materials.",
+        desc_zh: "一线教师整理的课堂讲义、练习单与单元复习资料。",
+        url: "https://www.mr-ku.com/ap-chemistry"
+      },
+      {
+        subject: "chem", type: "web",
+        title_en: "Chem Help",
+        title_zh: "Chem Help — 化学概念交互解析",
+        desc_en: "Interactive conceptual explanations and step-by-step problem breakdowns designed to make tricky topics click.",
+        desc_zh: "交互式概念讲解与分步解题拆解，帮助攻克难懂的化学抽象概念。",
+        url: "https://chemhelp.app/"
+      },
+      {
+        subject: "chem", type: "web",
+        title_en: "CourseNotes — AP Chemistry Outlines & Zumdahl Notes",
+        title_zh: "CourseNotes — AP 化学章节提纲与公式",
+        desc_en: "Detailed chapter outlines, vocabulary lists, and equation sheets aligned with Zumdahl's Chemistry.",
+        desc_zh: "对标 Zumdahl 教材的详细章节大纲、核心术语表与公式汇总。",
+        url: "https://course-notes.org/chemistry"
+      },
+      {
+        subject: "chem", type: "web",
+        title_en: "CrackAP — AP Chemistry Practice Tests",
+        title_zh: "CrackAP — AP 化学分类刷题库",
+        desc_en: "Large bank of free multiple-choice practice tests and free-response questions organized by topic.",
+        desc_zh: "按知识点分类的海量免费选择题库与 FRQ 问答题练习。",
+        url: "https://www.crackap.com/ap/chemistry/index.html"
+      },
+      {
+        subject: "chem", type: "web",
+        title_en: "Knowt — AP Chemistry Flashcards & Guides",
+        title_zh: "Knowt — AP 化学记忆卡片与复习指南",
+        desc_en: "Free flashcards, spaced-repetition quizzes, and unit study guides.",
+        desc_zh: "免费记忆闪卡、间隔重复测验与分单元学习指南。",
+        url: "https://knowt.com/exams/AP/AP-Chemistry"
+      },
+      {
+        subject: "chem", type: "web",
+        title_en: "Crash Course Chemistry",
+        title_zh: "Crash Course 化学系列视频",
+        desc_en: "Fast-paced, engaging video series building big-picture intuition for foundational chemistry topics.",
+        desc_zh: "节奏明快、生动直观的科普教学视频，快速建立化学知识框架。",
+        url: "https://thecrashcourse.com/topic/chemistry/"
+      },
+
+      // --- AP CALCULUS ---
+      {
+        subject: "calc", type: "pdf",
+        title_en: "OpenStax Calculus Volume 1 — Full Textbook (Drive PDF)",
+        title_zh: "OpenStax 微积分第一卷完整教材 (Drive PDF)",
+        desc_en: "Direct Google Drive PDF of Gilbert Strang's OpenStax Calculus Vol. 1 covering limits, derivatives, and integration.",
+        desc_zh: "直接托管在 Google Drive 的开源大学微积分教材完整版，覆盖极限、微分与积分。",
+        url: "https://drive.google.com/file/d/1thn0hl8jjGy4dyJkAZfg5eF8GoXvSh0_/view?usp=drivesdk"
+      },
+      {
+        subject: "calc", type: "pdf",
+        title_en: "Paul's Online Notes — Complete Calculus Class Notes (Drive PDF)",
+        title_zh: "Paul 微积分完整课堂讲义 (Drive PDF)",
+        desc_en: "Google Drive mirror of Paul Dawkins' comprehensive Calculus I lecture notes, proofs, and worked examples.",
+        desc_zh: "Paul Dawkins 微积分 I 完整版课堂讲义与定理推导（Drive 在线预览版）。",
+        url: "https://drive.google.com/file/d/1umH2J0155tnSclq5UvP1e9RvZ-1Eyv78/view?usp=drivesdk"
+      },
+      {
+        subject: "calc", type: "web",
+        title_en: "Paul's Online Math Notes — Interactive Web Portal",
+        title_zh: "Paul's Online Math Notes — 微积分在线网页版",
+        desc_en: "Gold-standard online calculus reference with searchable chapters on limits, derivatives, and applications.",
+        desc_zh: "微积分自学经典网站，支持按章节网页浏览极限、导数与积分专题。",
+        url: "https://tutorial.math.lamar.edu/Classes/CalcI/CalcI.aspx"
+      },
+      {
+        subject: "calc", type: "web",
+        title_en: "Flipped Math — AP Calculus AB/BC",
+        title_zh: "Flipped Math — AP 微积分 AB/BC 全套自学网",
+        desc_en: "Complete self-paced AP Calculus curriculum with video lessons, guided notes, practice packets, and solutions.",
+        desc_zh: "完整的 AP 微积分翻转课堂体系，提供教学视频、填空讲义、练习包与答案。",
+        url: "https://calculus.flippedmath.com/"
+      },
+      {
+        subject: "calc", type: "web",
+        title_en: "University of Houston — AP Calculus Help Page",
+        title_zh: "休斯顿大学 — AP 微积分复习主页",
+        desc_en: "Structured review notes, video tutorials, and practice problems covering limits, derivatives, and integrals.",
+        desc_zh: "涵盖极限、导数与积分的系统复习讲义、视频教程与练习题。",
+        url: "https://online.math.uh.edu/apcalculus/"
+      },
+      {
+        subject: "calc", type: "pdf",
+        title_en: "College Board — AP Precalculus Practice Exam (PDF)",
+        title_zh: "College Board — AP 预备微积分官方样题 (PDF)",
+        desc_en: "Official multiple-choice practice section to solidify algebra, function, and trigonometry prerequisites.",
+        desc_zh: "官方选择题样卷，适合用来巩固函数、三角学等微积分前置基础。",
+        url: "https://apcentral.collegeboard.org/media/pdf/ap-precalculus-practice-exam-multiple-choice-section.pdf"
+      },
+
+      // --- AP BIOLOGY ---
+      {
+        subject: "bio", type: "web",
+        title_en: "Biology LibreTexts Bookshelves",
+        title_zh: "Biology LibreTexts 开源生物教材库",
+        desc_en: "Open-access, college-level biology textbooks and modular chapters covering cellular and molecular biology.",
+        desc_zh: "开放获取的大学级生物学教材库，按章节模块化编排，检索方便。",
+        url: "https://bio.libretexts.org/Bookshelves"
+      },
+      {
+        subject: "bio", type: "web",
+        title_en: "MIT OpenCourseWare — 7.01SC Fundamentals of Biology",
+        title_zh: "MIT 公开课 — 7.01SC 生物学基础",
+        desc_en: "Full university-level introductory biology course with lecture videos, recitation notes, and problem sets.",
+        desc_zh: "麻省理工学院完整生物学导论公开课，含讲座视频、习题课笔记与作业集。",
+        url: "https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/pages/syllabus/"
+      },
+      {
+        subject: "bio", type: "web",
+        title_en: "Fiveable — AP Biology Study Guides",
+        title_zh: "Fiveable — AP 生物全单元复习指南",
+        desc_en: "Student-friendly unit study guides, cram charts, and live review replays aligned to all 8 AP Bio units.",
+        desc_zh: "贴合 AP 生物全部 8 个单元的学生向复习指南、考前速查图与直播回放。",
+        url: "https://fiveable.me/ap-bio"
+      },
+      {
+        subject: "bio", type: "web",
+        title_en: "Save My Exams — AP Biology Units",
+        title_zh: "Save My Exams — AP 生物单元精讲笔记",
+        desc_en: "Detailed unit breakdowns, key terminology, and exam-style revision notes.",
+        desc_zh: "精细化的单元考点拆解、核心专业词汇与考试向复习笔记。",
+        url: "https://www.savemyexams.com/learning-hub/subject-guides/ap-biology-units/"
+      },
+      {
+        subject: "bio", type: "pdf",
+        title_en: "Simple Studies — AP Biology Course Guide (PDF)",
+        title_zh: "Simple Studies — AP 生物课程总复习手册 (PDF)",
+        desc_en: "Concise unit summaries and printable review guide for quick concept checks.",
+        desc_zh: "精炼的单元总结与可打印复习手册，适合快速过一遍核心概念。",
+        url: "https://cdn.prod.website-files.com/605fe570e5454a357d1e1811/609f628901fe55adcddfca0d_SS-AP-Biology-Course-Guide.pdf"
+      },
+      {
+        subject: "bio", type: "web",
+        title_en: "CourseNotes — Campbell Biology Chapter Outlines",
+        title_zh: "CourseNotes — Campbell 生物章节大纲",
+        desc_en: "Comprehensive chapter outlines aligned with Campbell Biology for rapid reading review.",
+        desc_zh: "对应 Campbell Biology 教材的详细章节提纲，大幅提升阅读复习效率。",
+        url: "https://course-notes.org/biology/outlines"
+      },
+      {
+        subject: "bio", type: "pdf",
+        title_en: "College Board — 2013 AP Biology Practice Exam (PDF)",
+        title_zh: "College Board — 2013 AP 生物公开真题卷 (PDF)",
+        desc_en: "Full-length official College Board released practice exam with multiple-choice and FRQ sections.",
+        desc_zh: "College Board 官方发布的完整模拟真题卷，包含选择题与问答题。",
+        url: "https://secure-media.collegeboard.org/digitalServices/pdf/ap/ap-biology-practice-exam-2013.pdf"
+      },
+      {
+        subject: "bio", type: "web",
+        title_en: "Quizlet — AP Biology Practice Tests",
+        title_zh: "Quizlet — AP 生物免费单元与全真测验",
+        desc_en: "Free unit quizzes, vocabulary sets, and full-length online practice tests.",
+        desc_zh: "免费单元小测、核心术语词卡与在线全真模拟测试。",
+        url: "https://quizlet.com/content/ap-biology-practice-questions"
+      },
+      {
+        subject: "bio", type: "web",
+        title_en: "USABO Path & Olympiad Extension Resources",
+        title_zh: "USABO 生物竞赛拓展学习站 (OpenUSABO)",
+        desc_en: "Advanced Olympiad-level biology resources and past exams for students going beyond the AP curriculum.",
+        desc_zh: "适合学有余力同学的美国生物奥赛（USABO）进阶学习路线与历年真题。",
+        url: "https://openusabo.vercel.app/#"
+      },
+
+      // --- COMPUTER SCIENCE (AP CSP, AP CSA & GENERAL PROGRAMMING) ---
+      {
+        subject: "cs", type: "web",
+        title_en: "AP Study — AP Computer Science Principles",
+        title_zh: "AP Study — AP 计算机科学原理 (CSP) 指南",
+        desc_en: "Concise unit summaries, Big Idea breakdowns, and key vocabulary for AP CSP exam prep.",
+        desc_zh: "针对 AP CSP 考试的五大核心概念（Big Ideas）拆解与关键术语汇总。",
+        url: "https://resources.apstudy.org/ap-csp/"
+      },
+      {
+        subject: "cs", type: "web",
+        title_en: "CSAwesome2 — Interactive AP CSA Java Textbook",
+        title_zh: "CSAwesome2 — AP 计算机科学 A (Java) 交互教材",
+        desc_en: "Free, interactive Runestone Academy textbook for AP CSA with runnable browser code exercises.",
+        desc_zh: "Runestone 出品的免费 AP CSA 交互式电子教材，支持浏览器内直接运行 Java 代码。",
+        url: "https://runestone.academy/ns/books/published/csawesome2/csawesome2.html"
+      },
+      {
+        subject: "cs", type: "web",
+        title_en: "Stanford Code in Place (Self-Guided Python)",
+        title_zh: "斯坦福 Code in Place — Python 自学课程",
+        desc_en: "Self-paced introductory Python course adapted from Stanford's CS106A with hands-on exercises.",
+        desc_zh: "改编自斯坦福 CS106A 的零基础 Python 自学课程，含互动编程练习。",
+        url: "https://codeinplace.stanford.edu/public/studenthome"
+      },
+      {
+        subject: "cs", type: "web",
+        title_en: "freeCodeCamp — Interactive Coding Curriculum",
+        title_zh: "freeCodeCamp — 免费项目制编程与 Python 课程",
+        desc_en: "Interactive, project-based coding lessons and free certifications covering Python and web development.",
+        desc_zh: "通过实战项目学习 Python 与全栈网页开发的免费互动编程平台。",
+        url: "https://www.freecodecamp.org/learn"
+      },
+      {
+        subject: "cs", type: "web",
+        title_en: "W3Schools — Web & JavaScript Tutorials",
+        title_zh: "W3Schools — 网页开发与 JavaScript 语法手册",
+        desc_en: "Beginner-friendly syntax references, interactive sandboxes, and quick lookups for HTML, CSS, and JS.",
+        desc_zh: "对新手极其友好的 HTML/CSS/JavaScript 语法速查手册与在线代码沙盒。",
+        url: "https://www.w3schools.com/"
+      },
+      {
+        subject: "cs", type: "web",
+        title_en: "OSSU — Open Source Society University (Core CS)",
+        title_zh: "OSSU — 开源大学计算机科学完整自学路线",
+        desc_en: "Complete, open-source roadmap of free university-level computer science courses curated from top institutions.",
+        desc_zh: "整合全球顶尖高校免费公开课的完整计算机科学本科自学路线图。",
+        url: "https://github.com/ossu/computer-science#core-cs"
+      },
+
+      // --- GENERAL AP PREP & STUDY TOOLS ---
+      {
+        subject: "tools", type: "web",
+        title_en: "Bluebook Practice (College Board)",
+        title_zh: "College Board Bluebook 官方机考模拟",
+        desc_en: "Official College Board digital testing platform for full-length digital AP practice exams.",
+        desc_zh: "College Board 官方机考练习平台，体验真实 AP 机考界面与全真模考。",
+        url: "https://bluebook.collegeboard.org/students/practice"
+      },
+      {
+        subject: "tools", type: "web",
+        title_en: "OnePrep — Free AP Question Bank",
+        title_zh: "OnePrep — 现代化 AP 分类刷题库",
+        desc_en: "Clean, modern question bank interface for practicing official-style AP problems by unit and difficulty.",
+        desc_zh: "界面清爽的免费 AP 题库，支持按单元与难度筛选练习题。",
+        url: "https://www.oneprep.com/ap"
+      },
+      {
+        subject: "tools", type: "web",
+        title_en: "Schoolhouse.world — Free Peer Tutoring",
+        title_zh: "Schoolhouse.world — 免费同伴在线辅导",
+        desc_en: "Free, peer-to-peer live tutoring and small-group AP study sessions founded by Sal Khan.",
+        desc_zh: "由可汗学院创始人发起的免费同伴互助直播辅导与 AP 学习小组平台。",
+        url: "https://schoolhouse.world/dashboard"
+      },
+      {
+        subject: "tools", type: "web",
+        title_en: "Thea Study — AI Flashcards & Practice Tests",
+        title_zh: "Thea Study — 笔记自动生成刷题与卡片工具",
+        desc_en: "Smart study tool that turns lecture notes and PDFs into custom practice tests and flashcards.",
+        desc_zh: "将课堂笔记或 PDF 自动转化为定制练习题与记忆卡片的免费学习工具。",
+        url: "https://www.thea.study/"
+      },
+      {
+        subject: "tools", type: "web",
+        title_en: "PDF24 Tools — 100% Free Online PDF Utilities",
+        title_zh: "PDF24 — 完全免费的在线 PDF 拆分合并工具",
+        desc_en: "Free browser-based utilities to merge, split, compress, and clean up PDF study materials.",
+        desc_zh: "无限制免费在线工具，轻松拆分大体积教材 PDF、合并讲义或压缩文件。",
+        url: "https://tools.pdf24.org/en/"
+      }
+    ];
+
+    // =========================================================================
+    // 4. COLLAPSIBLE UNIT WORKSHEETS & PROBLEM PACKETS DATA
+    //    Structured strictly by College Board AP Calculus AB Unit 1–8 + Review!
+    // =========================================================================
+    const WORKSHEET_UNITS = [
+      {
+        subject: "calc",
+        unit_en: "AP Calculus AB — Unit 0: Precalculus & Trigonometry Prerequisites",
+        unit_zh: "AP 微积分 AB — Unit 0：预备微积分与三角函数前置复习",
+        folderUrl: "https://drive.google.com/drive/folders/1nppletdpI9pSeKSUE8oxMQvijClJIoEl",
+        items: [
+          {
+            title_en: "Graphing & Piecewise Functions (ch5_ws_01–02, Ch. 4 & 6 Notes, piecewise_worksheet_2011)",
+            title_zh: "函数图像与分段函数基础（ch5_ws_01–02、第 4/6 章笔记、piecewise_worksheet）",
+            meta_en: "Topics: Domain/range, transformations, parent graphs & piecewise evaluation",
+            meta_zh: "核心考点：定义域与值域、函数图像变换、基本初等函数与分段函数求值",
+            hasKey: false,
+            url: "https://drive.google.com/drive/folders/1nppletdpI9pSeKSUE8oxMQvijClJIoEl"
+          },
+          {
+            title_en: "Trigonometry & Unit Circle Drill (HW #7 Worksheet 1 & HW #8 Worksheet 2)",
+            title_zh: "角度弧度、单位圆与正余弦定理专项（HW #7 Worksheet 1 & HW #8 Worksheet 2）",
+            meta_en: "Topics: Radians/degrees, coterminal & reference angles, Law of Sines & Cosines",
+            meta_zh: "核心考点：弧度与角度转换、同终边角与参考角、正余弦定理解三角形（含答案）",
+            hasKey: true,
+            url: "https://drive.google.com/file/d/1BMvj_sY0zGMd8maZkT2K0JR61HxE4XTu/view?usp=drivesdk"
+          },
+          {
+            title_en: "Sinusoidal Modeling, Trig Identities & Equations (HW #11 WS 3, HW #12 WS 4, TRIG WS 4)",
+            title_zh: "三角函数周期建模、恒等式化简与三角方程（HW #11–12、TRIG WS 4、SolveTrig）",
+            meta_en: "Topics: Amplitude/period/phase shift, inverse trig domains, simplifying trig expressions",
+            meta_zh: "核心考点：正弦曲线现实周期建模、反三角函数定义域、三角恒等化简与方程求解（含解答）",
+            hasKey: true,
+            url: "https://drive.google.com/file/d/1VOv74gJ44YH1MzRnUFHbdv8g-FCBfNFc/view?usp=drivesdk"
+          }
+        ]
+      },
+      {
+        subject: "calc",
+        unit_en: "AP Calculus AB — Unit 1: Limits and Continuity (limits_notes_1–4 & ws_1–5)",
+        unit_zh: "AP 微积分 AB — Unit 1：极限与连续性（讲义 1–4 与专项练习 1–5）",
+        folderUrl: "https://drive.google.com/drive/folders/1gOrvzlJNXArxGii7vVuJ9x0xmYfml8bu",
+        items: [
+          {
+            title_en: "Unit 1 Lecture Notes Series (limits_notes_1–4, 2014 & 2018)",
+            title_zh: "Unit 1 极限与连续性课堂讲义全集（limits_notes_1–4、2014、2018）",
+            meta_en: "Topics 1.2–1.6 & 1.14–1.15: One-sided limits, algebraic manipulation, infinite limits & asymptotes",
+            meta_zh: "核心考点：单侧与双侧极限定义、因式分解/有理化求极限、无穷极限与水平/垂直渐近线",
+            hasKey: true,
+            url: "https://drive.google.com/file/d/1zmW5WnlLFKPOFGCPtDrqqeYmmCpHZ-LP/view?usp=drivesdk"
+          },
+          {
+            title_en: "Unit 1 Practice Worksheets 1–5 (limits_worksheet_1 through limits_worksheet_5)",
+            title_zh: "Unit 1 极限计算与连续性三步证明专项练习（limits_worksheet_1 至 5）",
+            meta_en: "Topics 1.10–1.13: 3-step continuity proof, removable/jump discontinuities & Intermediate Value Theorem (IVT)",
+            meta_zh: "核心考点：连续性三步证明法、可去/跳跃间断点分类与修复、介值定理（IVT）应用",
+            hasKey: false,
+            url: "https://drive.google.com/file/d/19d870tWfx5aE3QvrTLWlsUDe64BQ_Mem/view?usp=drivesdk"
+          }
+        ]
+      },
+      {
+        subject: "calc",
+        unit_en: "AP Calculus AB — Unit 2: Differentiation: Definition & Fundamental Properties (ws001–ws015)",
+        unit_zh: "AP 微积分 AB — Unit 2：导数定义与基本求导法则（honors_ws001 至 ws015）",
+        folderUrl: "https://drive.google.com/drive/folders/1tQ88ExRTTm0N21_t-5fiYdxXIIAOMh3k",
+        items: [
+          {
+            title_en: "Differentiation Basics Packet (honors_ws001 – honors_ws015)",
+            title_zh: "导数定义、可导性与基本求导法则练习集（honors_ws001 – honors_ws015）",
+            meta_en: "Topics 2.1–2.10: Limit definition of derivative, differentiability vs. continuity, Power, Product & Quotient Rules",
+            meta_zh: "核心考点：导数极限定义（差商）、可导性与连续性关系、幂函数/三角/指数对数求导、乘积与商法则",
+            hasKey: false,
+            url: "https://drive.google.com/drive/folders/1tQ88ExRTTm0N21_t-5fiYdxXIIAOMh3k"
+          }
+        ]
+      },
+      {
+        subject: "calc",
+        unit_en: "AP Calculus AB — Unit 3: Composite, Implicit & Inverse Differentiation (ws016–ws030 & 31.5)",
+        unit_zh: "AP 微积分 AB — Unit 3：复合函数、隐函数与反函数求导（ws016–ws030 & 31.5）",
+        folderUrl: "https://drive.google.com/drive/folders/1Pr_aewM0OIakUmvuWZa55wy_zOujzSDu",
+        items: [
+          {
+            title_en: "Chain Rule, Implicit & Inverse Differentiation (honors_ws016 – ws030, worksheet 31.5)",
+            title_zh: "链式法则、隐函数求导与反三角函数求导练习集（ws016–ws030、worksheet 31.5）",
+            meta_en: "Topics 3.1–3.6: Multi-layer Chain Rule, Implicit Differentiation, Inverse Trig derivatives & Higher-Order derivatives",
+            meta_zh: "核心考点：多层复合函数链式法则、隐函数求导与切线/法线方程、反函数与反三角函数求导、高阶导数",
+            hasKey: false,
+            url: "https://drive.google.com/drive/folders/1Pr_aewM0OIakUmvuWZa55wy_zOujzSDu"
+          }
+        ]
+      },
+      {
+        subject: "calc",
+        unit_en: "AP Calculus AB — Unit 4: Contextual Applications of Differentiation (ws032–ws036)",
+        unit_zh: "AP 微积分 AB — Unit 4：导数的实际情境应用（honors_ws032 – ws036）",
+        folderUrl: "https://drive.google.com/drive/folders/1IBzGn3jyn51BfEdEhgsY23LBwOosyNOs",
+        items: [
+          {
+            title_en: "Motion, Related Rates, Linearization & L'Hôpital's Rule (honors_ws032 – honors_ws036)",
+            title_zh: "直线运动、相关变化率、局部线性近似与洛必达法则（honors_ws032 – ws036）",
+            meta_en: "Topics 4.2–4.7: Particle motion (position/velocity/acceleration), Related Rates, differentials & L'Hôpital's Rule",
+            meta_zh: "核心考点：直线运动位置/速度/加速度与速率增减、相关变化率建模、线性近似误差与洛必达法则",
+            hasKey: false,
+            url: "https://drive.google.com/drive/folders/1IBzGn3jyn51BfEdEhgsY23LBwOosyNOs"
+          }
+        ]
+      },
+      {
+        subject: "calc",
+        unit_en: "AP Calculus AB — Unit 5: Analytical Applications of Differentiation (ws037–ws040 & ch5_ws)",
+        unit_zh: "AP 微积分 AB — Unit 5：导数的函数性质分析与最优化（ws037–ws040 & ch5_ws）",
+        folderUrl: "https://drive.google.com/drive/folders/10Gy5npkDZ3vpND_0Z3Cu9rCOtype7H-O",
+        items: [
+          {
+            title_en: "MVT, Extrema, Concavity, Curve Sketching & Optimization (ws037–ws040, ch5_ws_01–02)",
+            title_zh: "中值定理、极值判别、凹凸性与最优化应用（ws037–ws040、ch5_ws_01–02）",
+            meta_en: "Topics 5.1–5.11: Mean Value Theorem, First/Second Derivative Tests, Candidates Test, Inflection Points & Optimization",
+            meta_zh: "核心考点：中值定理（MVT）条件验证、一阶/二阶导数判别单调性与凹凸拐点、闭区间最值与实际优化",
+            hasKey: false,
+            url: "https://drive.google.com/drive/folders/10Gy5npkDZ3vpND_0Z3Cu9rCOtype7H-O"
+          }
+        ]
+      },
+      {
+        subject: "calc",
+        unit_en: "AP Calculus AB — Unit 6: Integration and Accumulation of Change (ws041–ws078 & 40R/41R)",
+        unit_zh: "AP 微积分 AB — Unit 6：积分与累积变化（ws041–ws078 & 黎曼和 40R/41R）",
+        folderUrl: "https://drive.google.com/drive/folders/1JbnzTTAYF97BEQ0UtiVkKo6FxVpqiUCB",
+        items: [
+          {
+            title_en: "Riemann Sums, Fundamental Theorem of Calculus & u-Substitution (ws041–ws078, WS 40R & 41R)",
+            title_zh: "黎曼和近似、微积分基本定理（FTC）与换元积分法（ws041–ws078、40R/41R）",
+            meta_en: "Topics 6.1–6.10: LRAM/RRAM/MRAM/Trapezoidal sums, over/underestimates, FTC Part 1 & 2, u-substitution",
+            meta_zh: "核心考点：左右中点及梯形黎曼和近似与高估低估判定、微积分基本定理第一/二部分、换元积分法",
+            hasKey: false,
+            url: "https://drive.google.com/drive/folders/1JbnzTTAYF97BEQ0UtiVkKo6FxVpqiUCB"
+          }
+        ]
+      },
+      {
+        subject: "calc",
+        unit_en: "AP Calculus AB — Unit 7: Differential Equations & Slope Fields (ws079–ws095)",
+        unit_zh: "AP 微积分 AB — Unit 7：微分方程与斜率场（honors_ws079 – ws095_slope_fields）",
+        folderUrl: "https://drive.google.com/drive/folders/1Hf1bFZ52Vty0pCpb1hqoTabjDjOfh_yV",
+        items: [
+          {
+            title_en: "Slope Fields, Separation of Variables & Exponential Models (ws079_2016 – ws095_slope_fields_2016)",
+            title_zh: "斜率场匹配、可分离变量微分方程与指数增长衰变模型（ws079 – ws095）",
+            meta_en: "Topics 7.3–7.8: Sketching/matching slope fields, particular solutions via separation of variables, dy/dt = ky models",
+            meta_zh: "核心考点：斜率场绘制与匹配、可分离变量求微分方程特解、放射性衰变与种群指数增长模型",
+            hasKey: false,
+            url: "https://drive.google.com/drive/folders/1Hf1bFZ52Vty0pCpb1hqoTabjDjOfh_yV"
+          }
+        ]
+      },
+      {
+        subject: "calc",
+        unit_en: "AP Calculus AB — Unit 8: Applications of Integration (ws096–ws110)",
+        unit_zh: "AP 微积分 AB — Unit 8：定积分的几何与物理应用（honors_ws096 – ws110）",
+        folderUrl: "https://drive.google.com/drive/folders/1QDZYROlwE8Sdxk9g2LxdAPsQzmE35ULV",
+        items: [
+          {
+            title_en: "Average Value, Motion Distance, Area Between Curves & Volumes (ws096_2011 – ws110_2011)",
+            title_zh: "函数平均值、位移与总路程、曲线围成面积与旋转体/截面体积（ws096 – ws110）",
+            meta_en: "Topics 8.1–8.12: Average value, displacement vs. total distance, area (dx/dy), cross-sections, Disk & Washer volumes",
+            meta_zh: "核心考点：区间平均函数值、位移与总路程积分、两曲线间面积、已知截面体积及圆盘/垫圈旋转体体积",
+            hasKey: false,
+            url: "https://drive.google.com/drive/folders/1QDZYROlwE8Sdxk9g2LxdAPsQzmE35ULV"
+          }
+        ]
+      },
+      {
+        subject: "calc",
+        unit_en: "AP Calculus AB — Mixed AP Exam Review Packets & Solutions (ws111–ws125)",
+        unit_zh: "AP 微积分 AB — 考前全真综合模拟复习卷（ws111–ws125 含完整解析）",
+        folderUrl: "https://drive.google.com/drive/folders/15YiUIFIT4go2bConnm1FBs3R3ZNzQjHB",
+        items: [
+          {
+            title_en: "Mixed Exam Review Sets #111 – #117 + Complete Worked Solutions",
+            title_zh: "综合模拟复习卷 #111 – #117 题卷与配套完整解答（含计算器/非计算器分区）",
+            meta_en: "Includes ws111–ws113, ws115–ws117 & matching solution PDFs covering derivative graphs, FTC & volumes",
+            meta_zh: "包含 ws111–ws113、ws115–ws117 原题与逐题解析，高频训练导数图像分析与定积分综合应用",
+            hasKey: true,
+            url: "https://drive.google.com/file/d/1V6s5GYVTeuFzkHiZ3dhIn0btevIsvKe_/view?usp=drivesdk"
+          },
+          {
+            title_en: "Mixed Exam Review Sets #118 – #125 + Complete Worked Solutions (ws118sol–ws125sol)",
+            title_zh: "综合模拟复习卷 #118 – #125 题卷与配套完整解答（ws118sol – ws125sol）",
+            meta_en: "8 full AP-style mixed review packets paired with step-by-step worked solution keys",
+            meta_zh: "8 套完整 AP 考试难度综合卷，每套均配备逐题详细手写/打印解答",
+            hasKey: true,
+            url: "https://drive.google.com/file/d/1e3FSIJ79zt1V9DHVD8oNip-44KL9TxGW/view?usp=drivesdk"
+          }
+        ]
+      },
+      {
+        subject: "calc",
+        unit_en: "AP Calculus — Paul Dawkins Complete Problem Sets & Solutions (Drive PDFs)",
+        unit_zh: "AP 微积分 — Paul Dawkins 完整练习题库与解析包 (Drive PDF)",
+        folderUrl: "https://drive.google.com/drive/folders/18SwZdn4ZjihDW4z5TA2Wxh8b2nmGVgac",
+        items: [
+          {
+            title_en: "Calculus_Problems.pdf — Full Practice Problem Set (Limits, Derivatives & Integrals)",
+            title_zh: "Calculus_Problems.pdf — 微积分全章节专项练习题集",
+            meta_en: "Direct Google Drive PDF • Covers Review, Limits, Derivatives & Applications",
+            meta_zh: "Google Drive 直链 PDF • 覆盖前置复习、极限、导数及导数应用",
+            hasKey: false,
+            url: "https://drive.google.com/file/d/15SrvR1mfhyv6LXMa7qcwXH9-nd0LQijR/view?usp=drivesdk"
+          },
+          {
+            title_en: "Calculus_Solutions.pdf — Complete Step-by-Step Worked Solutions",
+            title_zh: "Calculus_Solutions.pdf — 练习题集完整分步详细解答",
+            meta_en: "Direct Google Drive PDF • Full worked solutions matching Calculus_Problems.pdf",
+            meta_zh: "Google Drive 直链 PDF • 与练习题集逐题对应的完整解析",
+            hasKey: true,
+            url: "https://drive.google.com/file/d/1RUopQQci9HhZSmjSJ5ABkGsrXz0eBbQc/view?usp=drivesdk"
+          },
+          {
+            title_en: "Calculus_Assignment.pdf — Extra Assignment Problem Packet",
+            title_zh: "Calculus_Assignment.pdf — 补充课后作业练习题单",
+            meta_en: "Direct Google Drive PDF • Additional practice problems without spoilers",
+            meta_zh: "Google Drive 直链 PDF • 适合自测刷题的额外作业题包",
+            hasKey: false,
+            url: "https://drive.google.com/file/d/15ivUOkUBakPR9k--AGs3-ihmHpGYteGY/view?usp=drivesdk"
+          }
+        ]
+      },
+      {
+        subject: "chem",
+        unit_en: "AP Chemistry — Unit 1: Atomic Structure & Properties (POGIL)",
+        unit_zh: "AP 化学 — Unit 1：原子结构与性质（POGIL 练习集）",
+        folderUrl: "https://drive.google.com/drive/folders/135KIaqnUIguDJwBN1h7hfNDFZW5OWp6h",
+        items: [
+          {
+            title_en: "POGIL-Coulombic-Attraction.pdf — Charge, Distance & Attractive Force",
+            title_zh: "POGIL-Coulombic-Attraction.pdf — 库仑引力与电荷/距离关系",
+            meta_en: "Topics 1.1 & 1.5: Proton-electron attraction, core charge & Coulomb's Law",
+            meta_zh: "核心考点：核电引力、距离与电荷量对作用力的影响",
+            hasKey: false,
+            url: "https://drive.google.com/file/d/1VJs4hXjxw6n7WA0joG_hf9kRO58Jtpif/view?usp=drivesdk"
+          },
+          {
+            title_en: "Student-Activity-02-Mass-Spectroscopy.pdf — Isotopes & Average Atomic Mass",
+            title_zh: "Student-Activity-02-Mass-Spectroscopy.pdf — 质谱分析与平均原子量",
+            meta_en: "Topic 1.2: Mass-to-charge ratio (m/z), isotope abundance & weighted average mass",
+            meta_zh: "核心考点：质谱图分析、同位素丰度与加权平均原子量估算",
+            hasKey: false,
+            url: "https://drive.google.com/file/d/1J6siRUCmiEs7n-XmBBrlOxCqklGO1hRD/view?usp=drivesdk"
+          },
+          {
+            title_en: "Student-Activity-04-Advanced-Periodic-Trends.pdf — Zeff & Periodic Trends",
+            title_zh: "Student-Activity-04-Advanced-Periodic-Trends.pdf — 有效核电荷与周期律进阶",
+            meta_en: "Topics 1.5–1.8: Effective nuclear charge (Zeff), atomic radius, ionization energy & electronegativity",
+            meta_zh: "核心考点：有效核电荷、原子半径、电离能、电负性与电子亲和能趋势",
+            hasKey: false,
+            url: "https://drive.google.com/file/d/1uIiUe4GVzJj9bIr6NzkNO9Uz-JhOYOPN/view?usp=drivesdk"
+          },
+          {
+            title_en: "POGIL - PES.pdf — Photoelectron Spectroscopy & Subshell Structure",
+            title_zh: "POGIL - PES.pdf — 光电子能谱（PES）与电子亚层排布",
+            meta_en: "Topic 1.5: Binding energy peaks, relative peak heights & electron configurations",
+            meta_zh: "核心考点：结合能谱图、峰高电子数比对与电子排布推断",
+            hasKey: false,
+            url: "https://drive.google.com/file/d/1egV5SnycoZF1mqUu-jKvJGXwv7t45gBk/view?usp=drivesdk"
+          }
+        ]
+      },
+      {
+        subject: "chem",
+        unit_en: "AP Chemistry — Unit 2: Molecular & Ionic Compound Structure (POGIL)",
+        unit_zh: "AP 化学 — Unit 2：分子与离子化合物结构（POGIL 练习集）",
+        folderUrl: "https://drive.google.com/drive/folders/135KIaqnUIguDJwBN1h7hfNDFZW5OWp6h",
+        items: [
+          {
+            title_en: "POGIL - Polar & Nonpolar.pdf — Bond Polarity & Molecular Polarity",
+            title_zh: "POGIL - Polar & Nonpolar.pdf — 化学键极性与分子极性判定",
+            meta_en: "Topic 2.7: Electronegativity differences, dipole moments & molecular symmetry",
+            meta_zh: "核心考点：电负性差异、键偶极矩与分子空间对称性对分子极性的影响",
+            hasKey: false,
+            url: "https://drive.google.com/file/d/13PQh45lT0ySWmm-2IF10ujdJaPycfl3h/view?usp=drivesdk"
+          }
+        ]
+      },
+      {
+        subject: "chem",
+        unit_en: "AP Chemistry — Unit 3: Properties of Substances & Mixtures (POGIL)",
+        unit_zh: "AP 化学 — Unit 3：物质与混合物的性质（POGIL 练习集）",
+        folderUrl: "https://drive.google.com/drive/folders/135KIaqnUIguDJwBN1h7hfNDFZW5OWp6h",
+        items: [
+          {
+            title_en: "POGIL - Maxwell-Boltzmann.pdf — Speed & Kinetic Energy Distributions",
+            title_zh: "POGIL - Maxwell-Boltzmann.pdf — 麦克斯韦-玻尔兹曼速率与动能分布",
+            meta_en: "Topic 3.4: Temperature & molar mass effects on particle speed/kinetic energy curves",
+            meta_zh: "核心考点：温度与摩尔质量对分子速率分布曲线、平均动能的影响",
+            hasKey: false,
+            url: "https://drive.google.com/file/d/1BUR-Hw1BVjeXx5a49a-LMLWKfibtWnQH/view?usp=drivesdk"
+          },
+          {
+            title_en: "POGIL - Partial Pressures.pdf — Dalton's Law & Gas Mixtures",
+            title_zh: "POGIL - Partial Pressures.pdf — 气体分压与道尔顿分压定律",
+            meta_en: "Topic 3.6: Partial pressure, mole fraction & gas collection over water",
+            meta_zh: "核心考点：混合气体分压计算、摩尔分数与排水集气法压强修正",
+            hasKey: false,
+            url: "https://drive.google.com/file/d/1sURq6qob9XHVjbRj-gFXgRXLHU8cjVvR/view?usp=drivesdk"
+          }
+        ]
+      },
+      {
+        subject: "chem",
+        unit_en: "AP Chemistry — Unit 6: Thermodynamics & Enthalpy (POGIL)",
+        unit_zh: "AP 化学 — Unit 6：热力学与反应焓变（POGIL 练习集）",
+        folderUrl: "https://drive.google.com/drive/folders/135KIaqnUIguDJwBN1h7hfNDFZW5OWp6h",
+        items: [
+          {
+            title_en: "Student-Activity-31-Bond-Enthalpies.pdf — Bond Breaking, Forming & ΔH",
+            title_zh: "Student-Activity-31-Bond-Enthalpies.pdf — 键焓与反应焓变估算",
+            meta_en: "Topic 6.6: Endothermic bond breaking, exothermic bond forming & average bond enthalpy calculations",
+            meta_zh: "核心考点：断键吸热与成键放热能量关系、利用平均键焓估算反应焓变",
+            hasKey: false,
+            url: "https://drive.google.com/file/d/1S8QBgZyC5BJU9NQOelHPVpvsm1tNH29n/view?usp=drivesdk"
+          },
+          {
+            title_en: "POGIL - Enthalpies of Formation.pdf — Standard Enthalpies of Formation",
+            title_zh: "POGIL - Enthalpies of Formation.pdf — 标准生成焓与势能变化分析",
+            meta_en: "Topic 6.7: Hess's Law pathways, standard enthalpies of formation (ΔHf°) & potential energy diagrams",
+            meta_zh: "核心考点：盖斯定律路径拆解、标准生成焓计算反应热与势能图分析",
+            hasKey: false,
+            url: "https://drive.google.com/file/d/17kxgj4786D-5TcPG34k1dSvN4IOdfPcz/view?usp=drivesdk"
+          }
+        ]
+      },
+      {
+        subject: "bio",
+        unit_en: "AP Biology — Unit Worksheets & Practice Folder",
+        unit_zh: "AP 生物 — 单元练习单与复习文件夹",
+        folderUrl: "https://drive.google.com/drive/folders/1a7Kb7M1cAnRfQK_FmcVI-K2AIHXwmQeN",
+        items: [
+          {
+            title_en: "Open 03_AP_Biology Folder (Add your unit worksheet PDFs here)",
+            title_zh: "打开 03_AP_Biology 文件夹（可在此继续添加单元作业 PDF）",
+            meta_en: "Google Drive Folder • Upload sanitized unit worksheets to display individual links",
+            meta_zh: "Google Drive 文件夹 • 上传脱敏后的单元作业后可在此替换单文件链接",
+            hasKey: true,
+            url: "https://drive.google.com/drive/folders/1a7Kb7M1cAnRfQK_FmcVI-K2AIHXwmQeN"
+          }
+        ]
+      },
+      {
+        subject: "cs",
+        unit_en: "Computer Science — Python & Java Practice Labs Folder",
+        unit_zh: "计算机科学 — Python 与 Java 编程实验练习文件夹",
+        folderUrl: "https://drive.google.com/drive/folders/1AeBFClpsJ2O9MSy7Bl6MWqI0GLclDl2h",
+        items: [
+          {
+            title_en: "Open 04_Computer_Science Folder (Add your coding lab PDFs here)",
+            title_zh: "打开 04_Computer_Science 文件夹（可在此继续添加编程练习 PDF）",
+            meta_en: "Google Drive Folder • Upload sanitized coding labs to display individual links",
+            meta_zh: "Google Drive 文件夹 • 上传脱敏后的实验题单后可在此替换单文件链接",
+            hasKey: true,
+            url: "https://drive.google.com/drive/folders/1AeBFClpsJ2O9MSy7Bl6MWqI0GLclDl2h"
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 5. APP STATE & RENDERING LOGIC
+    // =========================================================================
+    let currentLang = localStorage.getItem("sv_lang") || "en";
+    let currentSubject = "all";
+    let currentType = "all";
+    let searchQuery = "";
+    let allExpanded = true;
+
+    const searchInput = document.getElementById("searchInput");
+    const clearSearch = document.getElementById("clearSearch");
+    const langToggle = document.getElementById("langToggle");
+    const themeToggle = document.getElementById("themeToggle");
+    const subjectTabsEl = document.getElementById("subjectTabs");
+    const typeFiltersEl = document.getElementById("typeFilters");
+    const cardGridEl = document.getElementById("cardGrid");
+    const accordionListEl = document.getElementById("accordionList");
+    const resourceCountEl = document.getElementById("resourceCount");
+    const unitCountEl = document.getElementById("unitCount");
+    const subjectFolderLinkEl = document.getElementById("subjectFolderLink");
+    const expandAllBtn = document.getElementById("expandAllBtn");
+
+    function getSubjectMeta(id) {
+      return SUBJECTS.find(s => s.id === id) || SUBJECTS[0];
+    }
+
+    function applyTranslations() {
+      const dict = I18N[currentLang];
+      document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
+      searchInput.placeholder = dict.searchPlaceholder;
+      langToggle.textContent = dict.langBtn;
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      expandAllBtn.textContent = allExpanded ? dict.collapseAll : dict.expandAll;
+    }
+
+    function renderSubjectTabs() {
+      subjectTabsEl.innerHTML = SUBJECTS.map(sub => {
+        const label = currentLang === "zh" ? sub.zh : sub.en;
+        const activeClass = sub.id === currentSubject ? "active" : "";
+        return `<button class="tab-btn ${activeClass}" data-subject="${sub.id}">${label}</button>`;
+      }).join("");
+
+      subjectTabsEl.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentSubject = btn.dataset.subject;
+          const meta = getSubjectMeta(currentSubject);
+          subjectFolderLinkEl.href = meta.folderUrl;
+          renderSubjectTabs();
+          renderAll();
+        });
+      });
+    }
+
+    function renderCards() {
+      const dict = I18N[currentLang];
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = RESOURCES.filter(item => {
+        const matchSub = currentSubject === "all" || item.subject === currentSubject;
+        const matchType = currentType === "all" || item.type === currentType;
+        const textBlob = `${item.title_en} ${item.title_zh || ""} ${item.desc_en} ${item.desc_zh || ""}`.toLowerCase();
+        const matchQuery = !q || textBlob.includes(q);
+        return matchSub && matchType && matchQuery;
+      });
+
+      resourceCountEl.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        cardGridEl.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">${dict.noResults}</div>`;
+        return;
+      }
+
+      cardGridEl.innerHTML = filtered.map(item => {
+        const subMeta = getSubjectMeta(item.subject);
+        const subName = currentLang === "zh" ? subMeta.zh : subMeta.en;
+        const title = (currentLang === "zh" && item.title_zh) ? item.title_zh : item.title_en;
+        const desc = (currentLang === "zh" && item.desc_zh) ? item.desc_zh : item.desc_en;
+        const typeLabel = dict.typeLabels[item.type] || item.type.toUpperCase();
+        const typeClass = item.type === "pdf" ? "type-pdf" : (item.type === "guide" ? "type-guide" : "type-web");
+
+        return `
+          <a class="card" href="${item.url}" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="card-top">
+                <span class="subject-tag">${subName}</span>
+                <span class="type-badge ${typeClass}">${typeLabel}</span>
+              </div>
+              <h3>${title}</h3>
+              <p>${desc}</p>
+            </div>
+            <div class="card-footer">
+              <span>${new URL(item.url).hostname.replace("www.", "")}</span>
+              <span>${dict.visitLink}</span>
+            </div>
+          </a>
+        `;
+      }).join("");
+    }
+
+    function renderWorksheets() {
+      const dict = I18N[currentLang];
+      const q = searchQuery.trim().toLowerCase();
+
+      const filteredUnits = WORKSHEET_UNITS.map(unit => {
+        const matchSub = currentSubject === "all" || unit.subject === currentSubject;
+        if (!matchSub) return null;
+
+        const unitTitle = (currentLang === "zh" && unit.unit_zh) ? unit.unit_zh : unit.unit_en;
+        const unitMatches = !q || `${unit.unit_en} ${unit.unit_zh || ""}`.toLowerCase().includes(q);
+
+        const matchedItems = unit.items.filter(ws => {
+          if (unitMatches) return true;
+          const wsBlob = `${ws.title_en} ${ws.title_zh || ""} ${ws.meta_en || ""} ${ws.meta_zh || ""}`.toLowerCase();
+          return wsBlob.includes(q);
+        });
+
+        if (matchedItems.length === 0) return null;
+        return { ...unit, displayTitle: unitTitle, matchedItems };
+      }).filter(Boolean);
+
+      unitCountEl.textContent = filteredUnits.length;
+
+      if (filteredUnits.length === 0) {
+        accordionListEl.innerHTML = `<div class="empty-state">${dict.noResults}</div>`;
+        return;
+      }
+
+      accordionListEl.innerHTML = filteredUnits.map((unit, idx) => {
+        const subMeta = getSubjectMeta(unit.subject);
+        const subName = currentLang === "zh" ? subMeta.zh : subMeta.en;
+        const shouldOpen = allExpanded || (q.length > 0);
+
+        const rowsHtml = unit.matchedItems.map(ws => {
+          const wsTitle = (currentLang === "zh" && ws.title_zh) ? ws.title_zh : ws.title_en;
+          const wsMeta = (currentLang === "zh" && ws.meta_zh) ? ws.meta_zh : ws.meta_en;
+          return `
+            <div class="worksheet-row">
+              <div class="ws-info">
+                <span class="ws-title">${wsTitle}</span>
+                <span class="ws-meta">${wsMeta}</span>
+              </div>
+              <div class="ws-actions">
+                ${ws.hasKey ? `<span class="key-badge">${dict.withKey}</span>` : ""}
+                <a class="open-btn" href="${ws.url}" target="_blank" rel="noopener noreferrer">${dict.openPdf}</a>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="accordion-item ${shouldOpen ? "open" : ""}" data-idx="${idx}">
+            <button class="accordion-header" type="button">
+              <div class="acc-left">
+                <span class="subject-tag">${subName}</span>
+                <span>${unit.displayTitle}</span>
+                <span class="count-badge">${unit.matchedItems.length}</span>
+              </div>
+              <span class="acc-chevron">▼</span>
+            </button>
+            <div class="accordion-body">
+              ${rowsHtml}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      accordionListEl.querySelectorAll(".accordion-header").forEach(header => {
+        header.addEventListener("click", () => {
+          header.parentElement.classList.toggle("open");
+        });
+      });
+    }
+
+    function renderAll() {
+      applyTranslations();
+      renderCards();
+      renderWorksheets();
+    }
+
+    // Event Listeners
+    searchInput.addEventListener("input", e => {
+      searchQuery = e.target.value;
+      clearSearch.style.display = searchQuery ? "block" : "none";
+      renderCards();
+      renderWorksheets();
+    });
+
+    clearSearch.addEventListener("click", () => {
+      searchQuery = "";
+      searchInput.value = "";
+      clearSearch.style.display = "none";
+      renderCards();
+      renderWorksheets();
+    });
+
+    typeFiltersEl.querySelectorAll(".chip-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        typeFiltersEl.querySelectorAll(".chip-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentType = btn.dataset.type;
+        renderCards();
+      });
+    });
+
+    langToggle.addEventListener("click", () => {
+      currentLang = currentLang === "en" ? "zh" : "en";
+      localStorage.setItem("sv_lang", currentLang);
+      renderSubjectTabs();
+      renderAll();
+    });
+
+    expandAllBtn.addEventListener("click", () => {
+      allExpanded = !allExpanded;
+      applyTranslations();
+      renderWorksheets();
+    });
+
+    // Dark/Light Theme Handling
+    const savedTheme = localStorage.getItem("sv_theme") || "light";
+    if (savedTheme === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+      themeToggle.textContent = "☀️";
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      if (isDark) {
+        document.documentElement.removeAttribute("data-theme");
+        localStorage.setItem("sv_theme", "light");
+        themeToggle.textContent = "🌙";
+      } else {
+        document.documentElement.setAttribute("data-theme", "dark");
+        localStorage.setItem("sv_theme", "dark");
+        themeToggle.textContent = "☀️";
+      }
+    });
+
+    // Initial Render
+    renderSubjectTabs();
+    renderAll();
+  </script>
+</body>
+</html>
